@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SwiftDrop"
+version = "1.0.0"
+id = "artifacts/swiftdrop"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19019
+
+[services.development]
+run = "pnpm --filter @workspace/swiftdrop run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/swiftdrop", "run", "build" ]
+publicDir = "artifacts/swiftdrop/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19019"
+BASE_PATH = "/"
